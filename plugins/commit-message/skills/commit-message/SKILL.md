@@ -20,10 +20,10 @@ When this skill is invoked, follow these steps:
 5. **Check current branch**: Run `git branch --show-current` to determine the current branch.
    - If the current branch is `main` or `master` or `dev` or `development`:
      - Inform the user they are committing directly to the mainline branch
-     - Generate an interactive yes/no prompt artifact asking "You're on the `<branch>` branch. Would you like me to create the branch `<branch-name>` for this commit?"
+     - Generate an interactive yes/no prompt artifact asking "You're on the `<branch>` branch. Would you like me to create the branch `<branch-name>` for this commit?" Mention the new branch name.
      - Upon confirmation:
        - Analyze the staged changes (run `git diff --cached` if needed) to determine the appropriate branch type and a short task description
-       - Generate a branch name in the format `<type>/<task-description>` (see **Branch Naming Format** section below)
+       - Generate a branch name in the format `<type>/<task-description>` (see **Branch Naming Format** section below). Be specific rather than generic in branch name, ie `feature/switch-to-branch` instead of `feature/update-commit-skill`
        - Present the suggested branch name to the user for approval
        - Upon approval, create and switch to the new branch using `git switch -c <branch-name>`
      - If the user declines, continue committing on the current branch
@@ -121,7 +121,7 @@ Closes #234
 
 ## Branch Naming Format
 
-When creating a branch from `main` or `master`, use the following format:
+When creating a branch, use the following format:
 
 ```text
 <type>/<task-description>
