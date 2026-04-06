@@ -17,20 +17,18 @@ When this skill is invoked, follow these steps:
    - Display response to the user: "No changes found. Please make changes to your files before trying to commit."
    - Stop and exit the skill.
 4. Only proceed if all changes have been staged, and there are no unstaged changes.
-5. **Check current branch**: Run `git branch --show-current` to determine the current branch.
-   - If the current branch is `main` or `master` or `dev` or `development`:
-     - Inform the user they are committing directly to the mainline branch
-     - Generate an interactive yes/no prompt artifact asking "You're on the `<branch>` branch. Would you like me to create the branch `<branch-name>` for this commit?" Mention the new branch name.
-     - Upon confirmation:
-       - Analyze the staged changes (run `git diff --cached` if needed) to determine the appropriate branch type and a short task description
-       - Generate a branch name in the format `<type>/<task-description>` (see **Branch Naming Format** section below). Be specific rather than generic in branch name, ie `feature/switch-to-branch` instead of `feature/update-commit-skill`
-       - Present the suggested branch name to the user for approval
-       - Upon approval, create and switch to the new branch using `git switch -c <branch-name>`
-     - If the user declines, continue committing on the current branch
-6. Get details of staged changes: Run `git diff --cached` to get the details of the staged changes. Review the diff output to understand:
+5. Get details of staged changes: Run `git diff --cached` to get the details of the staged changes. Review the diff output to understand:
    - What files were modified
    - What functionality changed
    - The purpose and impact of the changes
+6. **Check current branch**: Run `git branch --show-current` to determine the current branch.
+   - If the current branch is `main` or `master` or `dev` or `development`:
+     - Using the staged changes already retrieved in step 5, determine the appropriate branch type and a short task description
+     - Generate a branch name in the format `<type>/<task-description>` (see **Branch Naming Format** section below). Be specific rather than generic in branch name, ie `feature/switch-to-branch` instead of `feature/update-commit-skill`
+     - Inform the user they are committing directly to the mainline branch
+     - Generate an interactive yes/no prompt artifact asking "You're on the `<branch>` branch. Would you like me to create the branch `<suggested-branch-name>` for this commit?" with the suggested branch name filled in
+     - Upon confirmation, create and switch to the new branch using `git switch -c <branch-name>`
+     - If the user declines, continue committing on the current branch
 7. Determine emoji usage:
    - Search the user's original request for keywords like "emoji", "gitmoji", "with emoji", or "use emoji"
    - By default (if no emoji keywords found): Generate the commit message in standard format WITHOUT any emojis
@@ -45,8 +43,15 @@ When this skill is invoked, follow these steps:
 9. Present to user for commit approval:
    - Display the formatted commit message for review (without showing the git command)
    - Generate an interactive yes/no prompt artifact asking "Would you like me to create this commit?"
-   - Upon confirmation, proceed to create the commit
-10. Present to user for push confirmation:
+   - Upon confirmation, proceed to step 10
+10. **Final branch check before committing**: Run `git branch --show-current` one final time before executing the commit.
+    - If the current branch is still `main` or `master` or `dev` or `development`:
+      - Warn the user: "You are about to commit directly to `<branch>`. Are you sure?"
+      - Generate an interactive yes/no prompt artifact asking "Commit directly to `<branch>`?"
+      - Upon confirmation, proceed to create the commit
+      - If the user declines, stop and ask them to create a new branch before committing
+    - If the current branch is not a mainline branch, proceed to create the commit
+11. Present to user for push confirmation:
    - Once the commit is created, generate an interactive yes/no prompt asking "Would you like me to push this to the remote?"
    - Upon confirmation, proceed with the push operation
 
