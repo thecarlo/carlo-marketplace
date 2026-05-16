@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "A collection of Claude skills: Lambdakit to bootstrap Lambdas, commit-message to create Git commit messages and zod, a Zod v4 validation specialist.",
-    "version": "1.0.3"
+    "version": "1.0.4"
   },
   "plugins": [
     {
       "name": "lambdakit-ts",
       "description": "TypeScript toolkit for bootstrapping AWS Lambda functions",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "source": "./plugins/lambdakit-ts",
       "strict": false,
       "skills": ["./skills/lambdakit-ts"],
