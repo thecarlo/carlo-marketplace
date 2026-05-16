@@ -18,7 +18,7 @@ Start with:
    - Enter a directory name — a new subdirectory with this name will be created in the current directory
      If a new directory name is entered, use this value in kebab-case, and create the lambda in the new directory.
 3. create package.json with `npm init -y`
-4. install dev dependencies `npm install -D @types/aws-lambda @types/node esbuild typescript prettier eslint eslint-plugin-prettier eslint-plugin-check-file eslint-config-prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin`
+4. install dev dependencies `npm install -D @types/aws-lambda @types/node esbuild typescript prettier @eslint/js eslint-plugin-prettier eslint-plugin-check-file eslint-config-prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin`
 5. install runtime dependencies `npm install @aws-lambda-powertools/logger @middy/core`
 6. run `mkdir -p src/functions src/interfaces` to create the directories
 7. copy the provided `assets/tsconfig.json` file
